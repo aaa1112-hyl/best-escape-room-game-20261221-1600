@@ -142,6 +142,17 @@
     document.getElementById("btn-hint").classList.remove("pulsing");
     // A hint for the stage just left is stale; hide it until asked again.
     document.getElementById("hint-box").hidden = true;
+    clearOverlayHint();
+  }
+
+  // Hints asked for while a close-up is open are shown inside that close-up
+  // (the background panel is inert and aria-hidden then). Each new close-up
+  // starts with a clean slot, so a hint never leaks into the next one.
+  function clearOverlayHint() {
+    var slot = document.getElementById("overlay-hint");
+    if (!slot) return;
+    slot.hidden = true;
+    slot.innerHTML = "";
   }
 
   // ----- overlay close-ups -----
@@ -159,21 +170,30 @@
     });
   }
 
-  function openOverlay(title, bodyHtml) {
+  // focusSelector lets a close-up name the control that should hold focus
+  // first (the safe's ENTER key). Without one, the body's first enabled
+  // button wins, and only a buttonless close-up falls back to ✕. The two
+  // must be queried separately: in one combined selector querySelector
+  // returns document order, and ✕ precedes the body in the DOM — so it
+  // always won, and Enter after typing a code closed the safe instead of
+  // submitting it. Enter/Space stay the browser's native button activation.
+  function openOverlay(title, bodyHtml, focusSelector) {
     if (!overlayIsOpen()) lastFocus = document.activeElement;
     document.getElementById("overlay-title").textContent = title;
     document.getElementById("overlay-body").innerHTML = bodyHtml;
+    clearOverlayHint();
     document.getElementById("overlay").hidden = false;
     setBackgroundInert(true); // aria-modal means it: Tab cannot reach the room
     if (onOverlayChange) onOverlayChange();
-    var first = document.querySelector(
-      "#overlay-body button:not([disabled]), #overlay-close"
-    );
+    var first = (focusSelector && document.querySelector(focusSelector)) ||
+      document.querySelector("#overlay-body button:not([disabled])") ||
+      document.getElementById("overlay-close");
     if (first) first.focus();
   }
 
   function closeOverlay() {
     document.getElementById("overlay").hidden = true;
+    clearOverlayHint();
     setBackgroundInert(false);
     if (onOverlayChange) onOverlayChange();
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();

@@ -58,7 +58,9 @@
       "anywhere — but this room keeps its secrets in plain sight.</p>" +
       "<div class='keypad-display' id='keypad-display' aria-live='polite'>––––</div>" +
       "<div class='keypad-grid'>" + keys + "</div>" +
-      "<p class='feedback' id='keypad-feedback'></p>");
+      "<p class='feedback' id='keypad-feedback'></p>",
+      // Focus ENTER, not ✕: type the digits, press Enter, submit the code.
+      "[data-key='enter']");
 
     function drawEntry() {
       var display = document.getElementById("keypad-display");

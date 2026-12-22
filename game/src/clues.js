@@ -5,11 +5,13 @@
 
   // The four clues that count toward the Clues statistic. Each is recorded once:
   // when first read, or — for the two notes — when unlocking first reveals it.
-  // Re-reading never double-counts. The close-ups show the evidence and let the
-  // player deduce; the journal then records what the evidence means.
+  // Re-reading never double-counts. The close-ups show the evidence and the
+  // journal records where to look again — neither counts the stripes nor
+  // sorts the books for the player. That full deduction is the last hint's
+  // job, and only the last hint's.
   var CLUES = {
     painting: {
-      journal: "Painting “Four Towers”: red stripes, left to right — 3, 1, 4, 2.",
+      journal: "Painting “Four Towers”: four towers over a dusk sea, each wearing a different number of red stripes.",
       title: "🖼 “Four Towers”",
       body:
         "<div class='examine-towers' aria-hidden='true'>" +
@@ -22,7 +24,7 @@
         "tower, left to right — something in this room is listening for four digits.</p>"
     },
     books: {
-      journal: "Bookshelf heights: WAVE is tallest, MOON next, STAR shortest.",
+      journal: "Bookshelf: three signed volumes — STAR, WAVE, MOON — and no two stand the same height.",
       title: "📚 The bookshelf",
       body:
         "<div class='examine-books' aria-hidden='true'>" +

@@ -99,6 +99,27 @@
   }
 
   // ----- hints: on demand, and offered once the room has stalled -----
+  // A hint always lands in the side panel, and — when a close-up is open,
+  // where that panel is inert and aria-hidden — also inside the close-up,
+  // in an aria-live slot. Lines accumulate there instead of overwriting, so
+  // pressing H through a ladder never erases the level before it; re-asking
+  // an exhausted ladder does not duplicate its last line.
+  function showHint(text) {
+    var box = document.getElementById("hint-box");
+    box.hidden = false;
+    box.textContent = text;
+    if (!V.room.overlayIsOpen()) return;
+    var slot = document.getElementById("overlay-hint");
+    if (!slot) return;
+    var last = slot.lastElementChild;
+    if (!last || last.textContent !== text) {
+      var line = document.createElement("p");
+      line.textContent = text;
+      slot.appendChild(line);
+    }
+    slot.hidden = false;
+  }
+
   function askHint() {
     touch();
     if (guardEscaped()) return; // no hint farming after the escape
@@ -109,9 +130,7 @@
       state.hintsUsed += 1; // only a newly revealed hint counts
       state.hintLevel[stage] += 1;
     }
-    var box = document.getElementById("hint-box");
-    box.hidden = false;
-    box.textContent = "💡 Hint: " + ladder[level];
+    showHint("💡 Hint: " + ladder[level]);
     document.getElementById("btn-hint").classList.remove("pulsing");
     V.audio.play("hint");
     V.room.renderStats(state);
@@ -123,10 +142,8 @@
     if (Date.now() - state.lastProgressAt < 75000) return;
     state.stallHintOffered = true;
     document.getElementById("btn-hint").classList.add("pulsing");
-    var box = document.getElementById("hint-box");
-    box.hidden = false;
-    box.textContent = "🕯 The candle gutters. Stuck? Press H or the Hint button — " +
-      "the room will whisper. (Asking is what counts as a hint.)";
+    showHint("🕯 The candle gutters. Stuck? Press H or the Hint button — " +
+      "the room will whisper. (Asking is what counts as a hint.)");
   }
 
   // ----- win / restart -----
