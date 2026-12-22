@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault — an escape room</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="title-block">
+    <h1>THE CLOCKMAKER'S VAULT</h1>
+    <p>One locked study. Three locks. Midnight is coming.</p>
+  </div>
+  <div id="stats" aria-label="Progress statistics">
+    <span class="stat">🔓 Locks <b id="stat-locks">0/3</b></span>
+    <span class="stat">🔎 Clues <b id="stat-clues">0/4</b></span>
+    <span class="stat">💡 Hints <b id="stat-hints">0</b></span>
+    <span class="stat">⏱ Time <b id="stat-time">00:00</b></span>
+  </div>
+  <nav id="top-actions">
+    <button id="btn-hint" type="button">💡 Hint <kbd>H</kbd></button>
+    <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound <kbd>M</kbd></button>
+    <button id="btn-restart" type="button">↺ Restart</button>
+  </nav>
+</header>
+
+<main id="layout">
+  <section id="stage" aria-label="The clockmaker's study">
+    <div id="room">
+      <div id="wall"></div>
+      <div id="floor"></div>
+      <div id="rug"></div>
+      <div id="moonbeam"></div>
+
+      <button id="hot-window" class="hotspot" type="button" aria-label="Examine the window">
+        <span class="window-frame">
+          <span class="moon">☾</span>
+          <span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✦</span>
+          <span class="window-cross-v"></span><span class="window-cross-h"></span>
+          <span class="rooftops"></span>
+        </span>
+        <span class="hot-label">Window</span>
+      </button>
+
+      <button id="hot-painting" class="hotspot" type="button" aria-label="Examine the painting of four striped towers">
+        <span class="painting-frame">
+          <span class="painting-sky">
+            <span class="paint-moon">☾</span>
+            <span class="tower t1"><i></i><i></i><i></i></span>
+            <span class="tower t2"><i></i></span>
+            <span class="tower t3"><i></i><i></i><i></i><i></i></span>
+            <span class="tower t4"><i></i><i></i></span>
+            <span class="paint-sea">≈ ≈ ≈ ≈ ≈</span>
+          </span>
+        </span>
+        <span class="hot-label">Painting · “Four Towers”</span>
+      </button>
+
+      <button id="hot-clock" class="hotspot" type="button" aria-label="Examine the stopped wall clock">
+        <span class="clock-face">
+          <span class="clock-hand hour"></span>
+          <span class="clock-hand minute"></span>
+          <span class="clock-pin"></span>
+          <span class="clock-num n12">12</span><span class="clock-num n3">3</span>
+          <span class="clock-num n6">6</span><span class="clock-num n9">9</span>
+        </span>
+        <span class="hot-label">Stopped clock</span>
+      </button>
+
+      <div id="gears" aria-hidden="true"><span class="gear g1">⚙</span><span class="gear g2">⚙</span><span class="gear g3">⚙</span></div>
+
+      <button id="hot-books" class="hotspot" type="button" aria-label="Examine the bookshelf">
+        <span class="shelf">
+          <span class="book book-star"><b>★</b><small>STAR</small></span>
+          <span class="book book-wave"><b>≈</b><small>WAVE</small></span>
+          <span class="book book-moon"><b>☾</b><small>MOON</small></span>
+          <span class="book book-plain p1"></span>
+          <span class="book book-plain p2"></span>
+          <span class="shelf-board"></span>
+          <span class="shelf-jars" aria-hidden="true"><i class="jar urn"></i><i class="jar candle-jar"></i><i class="jar flask"></i></span>
+          <span class="shelf-board lower"></span>
+        </span>
+        <span class="hot-label">Bookshelf</span>
+      </button>
+
+      <div id="desk" aria-hidden="true">
+        <span class="desk-top"></span>
+        <span class="desk-leg left"></span><span class="desk-leg right"></span>
+        <span class="candle"><i class="flame"></i></span>
+        <span class="desk-papers">✎</span>
+      </div>
+
+      <button id="hot-safe" class="hotspot lock" type="button" aria-label="Lock 1: keypad safe">
+        <span class="safe-body">
+          <span class="safe-door">
+            <span class="safe-display" id="safe-mini-display">• • • •</span>
+            <span class="safe-keys" aria-hidden="true">
+              <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i>
+            </span>
+            <span class="safe-wheel">◎</span>
+          </span>
+          <span class="safe-inside" id="safe-inside">empty</span>
+        </span>
+        <span class="plaque" id="plaque-safe">LOCK 1 · KEYPAD SAFE</span>
+      </button>
+
+      <button id="hot-drawer" class="hotspot lock" type="button" aria-label="Lock 2: locked desk drawer">
+        <span class="drawer-front">
+          <span class="drawer-gap"></span>
+          <span class="drawer-handle"></span>
+          <span class="keyhole" aria-hidden="true"></span>
+          <span class="drawer-inside" id="drawer-inside">empty</span>
+        </span>
+        <span class="plaque" id="plaque-drawer">LOCK 2 · LOCKED DRAWER</span>
+      </button>
+
+      <button id="hot-door" class="hotspot lock" type="button" aria-label="Lock 3: dial door, the way out">
+        <span class="door-frame">
+          <span class="door-light"></span>
+          <span class="door-leaf">
+            <span class="door-window">☾</span>
+            <span class="door-dials" aria-hidden="true">
+              <i id="mini-dial-0">☾</i><i id="mini-dial-1">★</i><i id="mini-dial-2">≈</i>
+            </span>
+            <span class="crank-socket" id="crank-socket">✜</span>
+            <span class="door-knob"></span>
+            <span class="door-panels"></span>
+          </span>
+        </span>
+        <span class="plaque" id="plaque-door">LOCK 3 · DIAL DOOR → OUT</span>
+      </button>
+
+      <div id="dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div id="inventory-bar">
+      <span id="inventory-title">🎒 INVENTORY</span>
+      <div id="inventory-slots" role="group" aria-label="Items you have found"></div>
+      <span id="inventory-empty">Nothing yet — search the room.</span>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <section class="panel-card" id="objective-card">
+      <h2>🎯 Objective</h2>
+      <p id="objective">Find a way out before midnight. Start by examining the room — something here is hiding in plain sight.</p>
+    </section>
+
+    <section class="panel-card">
+      <h2>🔐 The three locks</h2>
+      <ol id="lock-list">
+        <li id="lock-item-safe"><span>1 · Keypad safe</span><b>locked</b></li>
+        <li id="lock-item-drawer"><span>2 · Desk drawer</span><b>locked</b></li>
+        <li id="lock-item-door"><span>3 · Dial door</span><b>locked</b></li>
+      </ol>
+    </section>
+
+    <section class="panel-card" id="narrator-card">
+      <h2>🕯 What you notice</h2>
+      <p id="narrator" role="status" aria-live="polite">The study door clicked shut behind you. Candlelight, old gears, and three locks between you and the night air.</p>
+      <p id="hint-box" hidden></p>
+    </section>
+
+    <section class="panel-card">
+      <h2>📓 Clue journal</h2>
+      <ul id="clue-journal"><li class="journal-empty">No clues recorded yet.</li></ul>
+    </section>
+
+    <section class="panel-card" id="help-card">
+      <h2>⌨ How to play</h2>
+      <p>Click anything that glows — or <kbd>Tab</kbd> to it and press <kbd>Enter</kbd>. On the keypad, digits type and arrows move; on the dials, <kbd>←</kbd><kbd>→</kbd> choose a dial and <kbd>↑</kbd><kbd>↓</kbd> turn it. <kbd>H</kbd> hint · <kbd>M</kbd> sound · <kbd>Esc</kbd> close.</p>
+    </section>
+  </aside>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-backdrop"></div>
+  <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <button id="overlay-close" type="button" aria-label="Close close-up">✕</button>
+    <h2 id="overlay-title">Close-up</h2>
+    <div id="overlay-body"></div>
+  </div>
+</div>
+
+<script src="./src/audio.js"></script>
+<script src="./src/clues.js"></script>
+<script src="./src/inventory.js"></script>
+<script src="./src/room.js"></script>
+<script src="./src/locks.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
