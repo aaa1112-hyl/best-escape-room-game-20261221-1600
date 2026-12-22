@@ -514,6 +514,13 @@ kbd {
 }
 .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a6408; }
 .action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+/* Hints asked for inside a close-up: same whisper-box as the side panel. */
+.overlay-hint {
+  margin-top: 14px; background: rgba(109, 76, 0, 0.35); border: 1.5px dashed #ffd76a;
+  border-radius: 9px; padding: 8px 12px; color: #ffeeb8;
+  text-align: left; font-size: 15.5px; line-height: 1.45;
+}
+.overlay-hint p { margin: 4px 0; }
 .feedback { min-height: 26px; font-size: 16.5px; margin-top: 10px; }
 .feedback.bad { color: #ff9d9d; } .feedback.good { color: #7dffb0; }
 .win-stats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }

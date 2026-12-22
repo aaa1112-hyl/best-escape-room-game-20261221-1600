@@ -159,7 +159,7 @@
     <section class="panel-card" id="narrator-card">
       <h2>🕯 What you notice</h2>
       <p id="narrator" role="status" aria-live="polite">The study door clicked shut behind you. Candlelight, old gears, and three locks between you and the night air.</p>
-      <p id="hint-box" hidden></p>
+      <p id="hint-box" role="status" aria-live="polite" hidden></p>
     </section>
 
     <section class="panel-card">
@@ -180,6 +180,9 @@
     <button id="overlay-close" type="button" aria-label="Close close-up">✕</button>
     <h2 id="overlay-title">Close-up</h2>
     <div id="overlay-body"></div>
+    <!-- Hints asked for (H) while this close-up is open land here, inside
+         the modal and announced — not in the inert background panel. -->
+    <div id="overlay-hint" class="overlay-hint" role="status" aria-live="polite" hidden></div>
   </div>
 </div>
 
